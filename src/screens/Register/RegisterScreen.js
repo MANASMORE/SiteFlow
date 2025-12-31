@@ -10,11 +10,14 @@ import {
   Image,
   Animated,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 export default function RegisterScreen({ navigation }) {
+  const navigationHook = useNavigation();
+
   const [selectedRole, setSelectedRole] = useState('Select your Role*');
   const [isExpanded, setIsExpanded] = useState(false);
-  
+
   // Animation Values
   const dropdownHeight = useRef(new Animated.Value(0)).current;
   const iconRotation = useRef(new Animated.Value(0)).current;
@@ -72,6 +75,14 @@ export default function RegisterScreen({ navigation }) {
         useNativeDriver: false,
       }),
     ]).start(() => setIsExpanded(false));
+  };
+
+  const handleRegisterPress = () => {
+    navigationHook.navigate('EngineerDashboard');
+  };
+
+  const handleLoginPress = () => {
+    navigationHook.navigate('Login');
   };
 
   return (
@@ -141,13 +152,13 @@ export default function RegisterScreen({ navigation }) {
             </View>
           </View>
 
-          <TouchableOpacity style={styles.registerBtn} activeOpacity={0.8}>
+          <TouchableOpacity style={styles.registerBtn} activeOpacity={0.8} onPress={handleRegisterPress}>
             <Text style={styles.registerBtnText}>Register</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity 
-            style={styles.loginLink} 
-            onPress={() => navigation.navigate('Login')}
+          <TouchableOpacity
+            style={styles.loginLink}
+            onPress={handleLoginPress}
           >
             <Text style={styles.loginLinkText}>
               Already have an account? <Text style={styles.loginBold}>Login</Text>
